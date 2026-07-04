@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GBytes — Your cooking to-do list for today</title>
+  <meta name="description" content="Tell GBytes about your day and get a real, time-sequenced cooking to-do list, grocery list, and budget check." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🍳</span>
+      <span class="brand-name">GBytes</span>
+    </div>
+    <button id="settings-toggle" class="icon-button" aria-expanded="false" aria-controls="settings-drawer">
+      Settings
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <h1>What's your day look like?</h1>
+      <p class="intro-sub">Tell us, and we'll build your cooking to-do list — meals, grocery list, and swaps, all matched to your day.</p>
+    </section>
+
+    <form id="plan-form" class="plan-form" novalidate>
+      <div class="field-group">
+        <span class="field-label" id="preset-label">Pick what fits best (optional)</span>
+        <div class="preset-row" role="group" aria-labelledby="preset-label">
+          <button type="button" class="preset-chip" data-preset="busy">Busy day</button>
+          <button type="button" class="preset-chip" data-preset="relaxed">Relaxed day</button>
+          <button type="button" class="preset-chip" data-preset="gym">Gym day</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="day-description" class="field-label">Describe your day</label>
+        <textarea
+          id="day-description"
+          name="day-description"
+          rows="3"
+          placeholder="e.g. Meetings until 5, then a workout at 6:30. Want something quick after."
+        ></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="budget" class="field-label">Grocery budget (optional)</label>
+          <div class="input-with-prefix">
+            <span aria-hidden="true">₹</span>
+            <input type="number" id="budget" name="budget" min="0" step="1" placeholder="e.g. 500" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="dietary" class="field-label">Dietary notes (optional)</label>
+          <input type="text" id="dietary" name="dietary" placeholder="e.g. dairy-free, vegetarian" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="pantry" class="field-label">Already have on hand? (optional)</label>
+        <input type="text" id="pantry" name="pantry" placeholder="e.g. rice, eggs, spinach" />
+      </div>
+
+      <button type="submit" id="generate-btn" class="primary-button">
+        Build my cooking to-do list
+      </button>
+    </form>
+
+    <section id="status-region" class="status-region" aria-live="polite">
+      <!-- Loading / error states rendered here by app.js -->
+    </section>
+
+    <section id="results" class="results" hidden>
+
+      <div class="day-summary-card">
+        <p id="day-summary-text"></p>
+      </div>
+
+      <div class="rail-section">
+        <h2>Your cooking timeline</h2>
+        <ol id="timeline-rail" class="timeline-rail"></ol>
+      </div>
+
+      <div class="meals-section">
+        <h2>Meals</h2>
+        <div id="meals-grid" class="meals-grid"></div>
+      </div>
+
+      <div class="grocery-section">
+        <h2>Grocery list</h2>
+        <ul id="grocery-list" class="grocery-list"></ul>
+        <p id="grocery-total" class="grocery-total"></p>
+      </div>
+
+      <div id="budget-panel" class="budget-panel" hidden>
+        <p id="budget-message"></p>
+      </div>
+
+      <div class="substitutions-section" id="substitutions-section" hidden>
+        <h2>Swaps you can make</h2>
+        <ul id="substitutions-list" class="substitutions-list"></ul>
+      </div>
+
+    </section>
+  </main>
+
+  <aside id="settings-drawer" class="settings-drawer" hidden>
+    <h2>Settings</h2>
+    <button id="run-tests-btn" class="secondary-button">Run self-checks</button>
+    <div id="test-results" class="test-results" aria-live="polite"></div>
+    <button id="close-settings" class="secondary-button">Close</button>
+  </aside>
+
+  <footer class="site-footer">
+    <p>GBytes uses a live AI call to plan your day — no account or setup needed.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+/* ==========================================================================
+   GBytes — Design tokens
+   Palette: cast-iron charcoal base, copper-flame accent, sage herb accent.
+   Type: Fraunces (display, characterful) + Work Sans (body/UI).
+   Signature: the timeline renders as tickets clipped to a kitchen "order
+   rail" — the line a chef's line hangs tickets on — rather than a generic
+   numbered list.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #1B1912;
+  --surface: #262218;
+  --surface-raised: #302B1E;
+  --border: #46402F;
+
+  --copper: #E8963B;
+  --copper-dim: #B97A34;
+  --sage: #8BA070;
+  --paprika: #D96A4E;
+
+  --text-primary: #F3EEE2;
+  --text-muted: #B0A891;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--copper);
+  color: #1B1912;
+  padding: var(--space-1) var(--space-2);
+  z-index: 100;
+}
+.skip-link:focus {
+  left: var(--space-2);
+  top: var(--space-2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--copper);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.icon-button, .secondary-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.icon-button:hover, .secondary-button:hover {
+  border-color: var(--copper);
+}
+
+/* ---------- Main intro ---------- */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-4);
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+}
+
+.intro-sub {
+  color: var(--text-muted);
+  margin: 0 0 var(--space-3);
+  max-width: 52ch;
+}
+
+/* ---------- Form ---------- */
+.plan-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.field-row .field-group { flex: 1 1 200px; }
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+textarea, input[type="text"], input[type="number"] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+textarea:focus, input:focus {
+  border-color: var(--copper);
+}
+
+.input-with-prefix {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 0.8rem;
+}
+.input-with-prefix input {
+  border: none;
+  background: transparent;
+  padding: 0.65rem 0.4rem;
+  width: 100%;
+}
+.input-with-prefix span { color: var(--text-muted); }
+
+.preset-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.preset-chip {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.preset-chip:hover { border-color: var(--copper); }
+.preset-chip[aria-pressed="true"] {
+  background: var(--copper);
+  color: #1B1912;
+  border-color: var(--copper);
+  font-weight: 600;
+}
+
+.primary-button {
+  background: var(--copper);
+  color: #1B1912;
+  border: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.primary-button:hover { background: #f0a655; }
+.primary-button:active { transform: scale(0.98); }
+.primary-button:disabled {
+  background: var(--copper-dim);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ---------- Status / loading / error ---------- */
+.status-region {
+  margin-top: var(--space-3);
+  min-height: 1.5rem;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--copper);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-card {
+  background: rgba(217, 106, 78, 0.12);
+  border: 1px solid var(--paprika);
+  color: var(--text-primary);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ---------- Results ---------- */
+.results {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.day-summary-card {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  border-left: 3px solid var(--copper);
+  padding-left: var(--space-2);
+}
+
+.results h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+}
+
+/* Signature element: the order rail.
+   A vertical copper "rail" line runs down the left; each timeline entry is a
+   ticket clipped onto it, like tickets hanging on a kitchen line. */
+.timeline-rail {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+  position: relative;
+  border-left: 2px solid var(--copper-dim);
+}
+
+.timeline-rail li {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.timeline-rail li::before {
+  content: "";
+  position: absolute;
+  left: -1.86rem;
+  top: 1.1rem;
+  width: 10px;
+  height: 10px;
+  background: var(--copper);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+
+.timeline-time {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--copper);
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.timeline-task { color: var(--text-primary); }
+
+/* Meals grid */
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2);
+}
+
+.meal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.meal-card img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+  background: var(--surface-raised);
+}
+
+.meal-card .meal-body {
+  padding: var(--space-2);
+}
+
+.meal-slot {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.meal-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin: 0.2rem 0;
+}
+
+.meal-image-placeholder {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  background: repeating-linear-gradient(
+    45deg, var(--surface-raised), var(--surface-raised) 10px, var(--surface) 10px, var(--surface) 20px
+  );
+}
+
+/* Grocery list */
+.grocery-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.grocery-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+.grocery-list li.in-pantry {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.grocery-total {
+  text-align: right;
+  font-weight: 600;
+  margin-top: var(--space-1);
+}
+
+/* Budget panel */
+.budget-panel {
+  background: rgba(139, 160, 112, 0.12);
+  border: 1px solid var(--sage);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+}
+.budget-panel.over-budget {
+  background: rgba(232, 150, 59, 0.12);
+  border-color: var(--copper);
+}
+
+/* Substitutions */
+.substitutions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.substitutions-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+}
+.sub-arrow { color: var(--copper); margin: 0 0.4rem; }
+
+/* Settings drawer */
+.settings-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(320px, 90vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: var(--space-3);
+  z-index: 50;
+  overflow-y: auto;
+}
+.settings-drawer h2 {
+  font-family: var(--font-display);
+  margin-top: 0;
+}
+.test-results {
+  margin: var(--space-2) 0;
+  font-family: monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .field-row { flex-direction: column; }
+  main { padding: var(--space-3) var(--space-2); }
+}
